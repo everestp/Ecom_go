@@ -1,47 +1,62 @@
 package main
 
 import (
+
 	"net/http"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 )
 
-
+// application holds the application-wide dependencies and configuration.
+// It is defined here to contain all API-related logic.
 type application struct {
 	config config
-	//  loggeer
-	// db driver
+	// Other dependencies (e.g., db connection, logger) would be added here.
 }
-// run 
 
-//mount
+// mount initializes and configures the chi router with all middleware and routes.
+// It returns the fully configured http.Handler.
 func (app *application) mount() http.Handler {
+	// Create a new chi router instance.
 	r := chi.NewRouter()
-	r.Use(middleware.Logger)
-	r.Use(middleware.Recoverer)
 
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("root."))
-	})
+    // Apply standard middleware.
+	r.Use(middleware.RequestID) // Adds a unique ID to the request context.
+	r.Use(middleware.RealIP)    // Attempts to get the real client IP.
+	r.Use(middleware.Recoverer) // Recovers from panics/crashes in handlers.
+	r.Use(middleware.Logger)    // Logs request details.
 
-	http.ListenAndServe(":3333", r)
-	return  r
+    // Define Application Routes.
+    // Use the app method to handle the request.
+	r.Get("/health", app.healthCheckHandler)
+
+	// Return the configured router.
+	return r
 }
 
-// run
-
-
-
-
-
-type config struct {
-	addr string
-	db dbConfig
-
+// healthCheckHandler is the handler function for the /health endpoint.
+func (app *application) healthCheckHandler(w http.ResponseWriter, r *http.Request) {
+    // Set the response status code to 200 OK.
+    w.WriteHeader(http.StatusOK)
+    // Write a simple status message.
+    _, _ = w.Write([]byte("All good for now."))
 }
 
 
-type dbConfig struct {
-dsn string
+// run configures and starts the standard Go HTTP server.
+// It uses the configured address and timeouts from the application's config.
+func (app *application) run(h http.Handler) error {
+    // Configure the standard Go HTTP server with specific timeouts.
+	srv := &http.Server{
+		Addr:         app.config.addr,
+		Handler:      h,                      // The configured chi router (http.Handler).
+		WriteTimeout: time.Second * 30,       // Max duration for writing a response.
+		ReadTimeout:  time.Second * 10,       // Max duration for reading request (header + body).
+		IdleTimeout:  time.Minute,            // Max duration for an idle keep-alive connection.
+	}
+
+    // Start the server. This is a blocking call.
+	return srv.ListenAndServe()
 }
