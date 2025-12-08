@@ -34,6 +34,7 @@ func (app *application) mount() http.Handler {
 	productService :=products.NewService(repo.New(app.db))
 	productHandler := products.NewHandler(productService)
 	r.Get("/products", productHandler.ListProduct)
+	r.Get("/products/{productID}", productHandler.GetProductByID)
 
 
 	// Return the configured router.
