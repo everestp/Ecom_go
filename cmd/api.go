@@ -5,13 +5,12 @@ import (
 	"time"
 
 	repo "github.com/everestp/ecom-go/internal/adapters/postgresql/sqlc"
+	"github.com/everestp/ecom-go/internal/orders"
 	"github.com/everestp/ecom-go/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5"
 )
-
-
 
 // mount initializes and configures the chi router with all middleware and routes.
 // It returns the fully configured http.Handler.
@@ -35,6 +34,10 @@ func (app *application) mount() http.Handler {
 	productHandler := products.NewHandler(productService)
 	r.Get("/products", productHandler.ListProduct)
 	r.Get("/products/{productID}", productHandler.GetProductByID)
+   
+	orderService :=orders.NewService(repo.New(app.db), app.db)
+	orderHandler := orders.NewHandler(orderService)
+	r.Post("/orders",orderHandler.PlaceOrder)
 
 
 	// Return the configured router.

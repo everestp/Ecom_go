@@ -20,7 +20,7 @@ func main() {
 		addr: ":8080", // Server listening address
 		db: dbConfig{
 			dsn: env.GetString("GOOSE_DBSTRING",
-				"postgresql://neondb_owner:npg_k0WD6GpeTSui@ep-dawn-leaf-ad26dewr-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+				"",
 			),
 		},
 	}

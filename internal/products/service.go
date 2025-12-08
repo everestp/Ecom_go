@@ -4,6 +4,7 @@ import (
 	"context"
 
 	repo "github.com/everestp/ecom-go/internal/adapters/postgresql/sqlc"
+
 )
 
  type Service interface {
@@ -14,12 +15,16 @@ import (
  type svc struct {
 	// repository
 	repo repo.Querier
+	
 
  }
 
 
- func NewService(repo repo.Querier) Service {
-	return  &svc{repo: repo}
+ func NewService(repo repo.Querier ) Service {
+	return  &svc{
+		repo: repo,
+	
+	}
 
 	}
  

@@ -5,9 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/everestp/ecom-go/internal/products/json"
+	"github.com/everestp/ecom-go/internal/json"
 	"github.com/go-chi/chi/v5"
-	
 )
 
 type handler struct {
