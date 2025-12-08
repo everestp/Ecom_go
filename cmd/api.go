@@ -1,10 +1,10 @@
 package main
 
 import (
-
 	"net/http"
 	"time"
 
+	"github.com/everestp/ecom-go/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 )
@@ -31,6 +31,13 @@ func (app *application) mount() http.Handler {
     // Define Application Routes.
     // Use the app method to handle the request.
 	r.Get("/health", app.healthCheckHandler)
+	
+
+	//Product handler
+	productService :=products.NewService()
+	productHandler := products.NewHandler(productService)
+	r.Get("/products", productHandler.ListProduct)
+
 
 	// Return the configured router.
 	return r

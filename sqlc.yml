@@ -1,0 +1,17 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries:
+      - "./internal/adapters/postgresql/sqlc/queries.sql"
+    schema: "./internal/adapters/postgresql/migrations"
+    gen:
+      go:
+        package: "repo"
+        out: "./internal/adapters/postgresql/sqlc"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true # generate Querier interface
+
+
+
+        # postgresql://neondb_owner:npg_k0WD6GpeTSui@ep-silent-flower-adpfx5vz-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require

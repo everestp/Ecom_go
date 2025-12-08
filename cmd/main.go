@@ -1,38 +1,50 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"log/slog"
 	"os"
+
+	"github.com/everestp/ecom-go/internal/env"
+	"github.com/jackc/pgx/v5"
 )
 
 // The entry point for the Go application.
 func main() {
-    // 1. Initialize the application configuration.
+	ctx := context.Background()
+
+	// 1. Initialize the application configuration.
 	cfg := config{
 		addr: ":8080", // Server listening address
 		db: dbConfig{
-			dsn: "postgres://user:pass@host:port/dbname", // Placeholder DSN
+			dsn: env.GetString("GOOSE_DBSTRING",
+				"postgres://neondb_owner:npg_k0WD6GpeTSui@ep-silent-flower-adpfx5vz-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require",
+			),
 		},
 	}
 
-    // 2. Create the application instance.
+	// Logger
+	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
+	slog.SetDefault(logger)
+
+	// Database
+	conn, err := pgx.Connect(ctx, cfg.db.dsn)
+	if err != nil {
+		panic(err)
+	}
+	defer conn.Close(ctx)
+
+	// 2. Create the application instance.
 	api := application{
 		config: cfg,
 	}
 
-
-
-	// Logger
-	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
-  slog.SetDefault(logger)
-    // 3. Start the server.
-    // The run and mount methods are defined in api.go
-    log.Printf("Starting server on %s", fmt.Sprintf("http://localhost%s", cfg.addr))
+	// 3. Start the server.
+	log.Printf("Starting server on %s", fmt.Sprintf("http://localhost%s", cfg.addr))
 	if err := api.run(api.mount()); err != nil {
 		slog.Error("Server stop running %s", err)
-		// Log.Fatalf logs the error and exits the program immediately.
 		log.Fatalf("Server failed to start: %v", err)
 		os.Exit(1)
 	}
