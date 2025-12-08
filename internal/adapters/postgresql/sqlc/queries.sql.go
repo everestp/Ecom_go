@@ -13,7 +13,7 @@ const findProductByID = `-- name: FindProductByID :one
 SELECT
   id, name, price_in_cents, quantity, created_at
 FROM
-  products
+  product
 WHERE
   id = $1
 `
@@ -35,7 +35,7 @@ const listProducts = `-- name: ListProducts :many
 SELECT
   id, name, price_in_cents, quantity, created_at
 FROM
-  products
+  product
 `
 
 func (q *Queries) ListProducts(ctx context.Context) ([]Product, error) {

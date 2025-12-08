@@ -1,0 +1,82 @@
+# --- Go build / test outputs ---
+/bin/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# If you use `go install` to build to GOPATH/bin
+$GOBIN/
+
+# --- Go modules / vendor ---
+/vendor/
+/Godeps/
+
+# --- Dependency / lock files you might not want to commit (optional) ---
+# (usually you *do* commit go.sum; uncomment to ignore)
+/go.sum
+
+# --- Environment / secrets ---
+.env
+.env.* 
+.env.local
+.env.production
+.env.development
+*.env
+secrets.json
+*.key
+*.pem
+*.crt
+
+# NEVER commit connection strings, API keys, or private certs
+# Example: GOOSE_DBSTRING must be in environment, not in repo.
+
+# --- Logs / runtime files ---
+*.log
+logs/
+tmp/
+*.pid
+
+# --- Test / coverage ---
+coverage.out
+coverage/*.out
+
+# --- IDE / editors ---
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+docker-compose.override.yml
+.env.docker
+
+# --- Misc / editors backup files ---
+*~
+*.swp
+*.swo
+
+# --- Generated files / docs / static build outputs ---
+dist/
+public/
+docs/_site/
+
+# --- Node (if your repo has a frontend) ---
+node_modules/
+
+# --- Other common excludes ---
+/.cache/
+*.sqlite
+*.db
+
+# --- Optional: ignore migration temp/backups if any editor creates them ---
+**/migrations/*.sql~

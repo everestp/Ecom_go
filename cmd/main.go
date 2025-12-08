@@ -20,7 +20,7 @@ func main() {
 		addr: ":8080", // Server listening address
 		db: dbConfig{
 			dsn: env.GetString("GOOSE_DBSTRING",
-				"postgres://neondb_owner:npg_k0WD6GpeTSui@ep-silent-flower-adpfx5vz-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require",
+				"postgresql://neondb_owner:npg_k0WD6GpeTSui@ep-dawn-leaf-ad26dewr-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
 			),
 		},
 	}
@@ -35,10 +35,11 @@ func main() {
 		panic(err)
 	}
 	defer conn.Close(ctx)
-
+   logger.Info("connected to database", "dsn", cfg.db.dsn)
 	// 2. Create the application instance.
 	api := application{
 		config: cfg,
+		db:conn,
 	}
 
 	// 3. Start the server.
@@ -48,15 +49,4 @@ func main() {
 		log.Fatalf("Server failed to start: %v", err)
 		os.Exit(1)
 	}
-}
-
-// config holds the application's runtime configuration settings.
-type config struct {
-	addr string
-	db   dbConfig
-}
-
-// dbConfig holds database connection configuration.
-type dbConfig struct {
-	dsn string
 }

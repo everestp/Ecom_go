@@ -22,16 +22,15 @@ import (
 
  func ( h *handler) ListProduct(w http.ResponseWriter , r *http.Request){
 	
-	if err := h.service.ListProducts(r.Context()); err != nil {
+	 product , err := h.service.ListProducts(r.Context())
+	 if err != nil {
 		log.Printf("Error : %s", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	
 
-	products := struct {
-		Products []string `json:"products"`
-	}{}
-json.Write(w, http.StatusOK ,products)
+
+json.Write(w, http.StatusOK ,product)
  
  }

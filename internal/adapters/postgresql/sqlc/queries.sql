@@ -2,12 +2,12 @@
 SELECT
   *
 FROM
-  products;
+  product;
 
 -- name: FindProductByID :one
 SELECT
   *
 FROM
-  products
+  product
 WHERE
   id = $1;
